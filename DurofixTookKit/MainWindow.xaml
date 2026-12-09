@@ -1,0 +1,200 @@
+﻿<Window x:Class="DurofixTookKit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DurofixTookKit"
+        mc:Ignorable="d"
+        Title="Durofix ToolKit"
+        Height="650"
+        Width="1200"
+        MinHeight="500"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="7*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- PHẦN BÊN TRÁI: DATAGRID -->
+        <Border Grid.Column="0"
+                Background="White"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,10,0">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="TIGHTENING DATA"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#243247"
+                           Margin="0,0,0,12"/>
+
+                <DataGrid Grid.Row="1"
+                          x:Name="dgTightening"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowHeight="35"
+                          FontSize="12"
+                          Background="White"
+                          BorderThickness="0"
+                          AlternatingRowBackground="#F5F7FA"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="STT"
+                                            Binding="{Binding STT}"
+                                            Width="55"/>
+
+                        <DataGridTextColumn Header="PC Receive Time"
+                                            Binding="{Binding PcReceiveTime}"
+                                            Width="140"/>
+
+                        <DataGridTextColumn Header="Controller Time"
+                                            Binding="{Binding ControllerTime}"
+                                            Width="140"/>
+
+                        <DataGridTextColumn Header="IP"
+                                            Binding="{Binding IP}"
+                                            Width="110"/>
+
+                        <DataGridTextColumn Header="Port"
+                                            Binding="{Binding Port}"
+                                            Width="65"/>
+
+                        <DataGridTextColumn Header="Controller Name"
+                                            Binding="{Binding ControllerName}"
+                                            Width="130"/>
+
+                        <DataGridTextColumn Header="Cell ID"
+                                            Binding="{Binding CellID}"
+                                            Width="75"/>
+
+                        <DataGridTextColumn Header="Channel ID"
+                                            Binding="{Binding ChannelID}"
+                                            Width="85"/>
+
+                        <DataGridTextColumn Header="Job ID"
+                                            Binding="{Binding JobID}"
+                                            Width="75"/>
+
+                        <DataGridTextColumn Header="Parameter Set ID"
+                                            Binding="{Binding ParameterSetID}"
+                                            Width="110"/>
+
+                        <DataGridTextColumn Header="Tightening ID"
+                                            Binding="{Binding TighteningID}"
+                                            Width="100"/>
+
+                        <DataGridTextColumn Header="Torque"
+                                            Binding="{Binding Torque}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Angle"
+                                            Binding="{Binding Angle}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Torque Unit"
+                                            Binding="{Binding TorqueUnit}"
+                                            Width="85"/>
+
+                        <DataGridTextColumn Header="Angle Unit"
+                                            Binding="{Binding AngleUnit}"
+                                            Width="85"/>
+
+                        <DataGridTextColumn Header="Tightening Status"
+                                            Binding="{Binding TighteningStatus}"
+                                            Width="120"/>
+
+                        <DataGridTextColumn Header="Torque Status"
+                                            Binding="{Binding TorqueStatus}"
+                                            Width="110"/>
+
+                        <DataGridTextColumn Header="Angle Status"
+                                            Binding="{Binding AngleStatus}"
+                                            Width="110"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- PHẦN BÊN PHẢI: FORM GỬI DỮ LIỆU -->
+        <Border Grid.Column="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Margin="10,0,0,0">
+
+            <StackPanel>
+
+                <TextBlock Text="CONTROLLER CONFIGURATION"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Foreground="#243247"
+                           Margin="0,0,0,25"/>
+
+                <!-- IP -->
+                <TextBlock Text="IP Address"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,7"/>
+
+                <TextBox x:Name="txtIP"
+                         Height="38"
+                         FontSize="14"
+                         Padding="8"
+                         Margin="0,0,0,18"/>
+
+                <!-- PORT -->
+                <TextBlock Text="Port"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,7"/>
+
+                <TextBox x:Name="txtPort"
+                         Height="38"
+                         FontSize="14"
+                         Padding="8"
+                         Text="4545"
+                         Margin="0,0,0,18"/>
+
+                <!-- TORQUE -->
+                <TextBlock Text="Lực xiết"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,7"/>
+
+                <TextBox x:Name="txtTorque"
+                         Height="38"
+                         FontSize="14"
+                         Padding="8"
+                         Margin="0,0,0,25"/>
+
+                <!-- SEND BUTTON -->
+                <Button x:Name="btnSend"
+                        Content="GỬI DỮ LIỆU"
+                        Height="45"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Background="#2563EB"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="btnSend_Click"/>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
