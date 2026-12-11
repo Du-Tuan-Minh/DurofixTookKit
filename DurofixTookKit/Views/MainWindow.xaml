@@ -19,7 +19,7 @@
             <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- PHẦN BÊN TRÁI: DATAGRID -->
+        <!-- DATAGRID -->
         <Border Grid.Column="0"
                 Background="White"
                 CornerRadius="8"
@@ -132,7 +132,7 @@
             </Grid>
         </Border>
 
-        <!-- PHẦN BÊN PHẢI: FORM GỬI DỮ LIỆU -->
+        <!-- FORM GỬI DỮ LIỆU -->
         <Border Grid.Column="1"
                 Background="White"
                 CornerRadius="8"
